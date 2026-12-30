@@ -2979,11 +2979,27 @@
 
     #define CHAN_PER_PAGE 7
 
-    #include <FS.h>
     #include <functional>
-    #include <LinkedList.h>
-    #include "SPIFFS.h"
-    #include "Assets.h"
+
+    // ESP32 filesystem and optional UI dependencies are provided by the
+    // selected Arduino framework. Guard them so the header still parses cleanly
+    // with a deliberately minimal or native include environment.
+    #if __has_include(<FS.h>)
+      #include <FS.h>
+    #endif
+    #if __has_include(<LinkedList.h>)
+      #include <LinkedList.h>
+    #elif __has_include("LinkedList.h")
+      #include "LinkedList.h"
+    #endif
+    #if __has_include(<SPIFFS.h>)
+      #include <SPIFFS.h>
+    #elif __has_include("SPIFFS.h")
+      #include "SPIFFS.h"
+    #endif
+    #if __has_include("Assets.h")
+      #include "Assets.h"
+    #endif
 
   #endif
   //// END SCREEN STUFF
